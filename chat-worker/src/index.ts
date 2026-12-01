@@ -11,12 +11,26 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+
+const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		if (request.method !== "POST") {
 			return new Response("Send a question using POST", { status: 405 })
 		}
 		const body = (await request.json()) as { question: string; language: "en" | "ro" }
-		return new Response(body.question);
+		const geminiResponse = await fetch(GEMINI_URL, {
+			method: "POST",
+			headers: {"Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY},
+			body: JSON.stringify({ contents: [{ parts: [{text: body.question}]}]})
+		})
+		
+
+		const geminiData = (await geminiResponse.json()) as {
+			candidates: { content: { parts: { text: string }[] } }[]; 
+		}
+		const answer = geminiData.candidates[0].content.parts[0].text	
+		return new Response(answer);
 	},
 } satisfies ExportedHandler<Env>;
