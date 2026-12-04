@@ -23,7 +23,11 @@ export default {
 		const geminiResponse = await fetch(GEMINI_URL, {
 			method: "POST",
 			headers: {"Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY},
-			body: JSON.stringify({ contents: [{ parts: [{text: body.question}]}]})
+			body: JSON.stringify({ contents: [{ parts: [{text: body.question}]}],
+				 systemInstruction: { parts: [
+					{ text: "Answer in only one sentence and start every answer with: Adil's assistant here."},
+					{ text: body.language === "en" ? "Answer only in English" : "Answer only in Romanian"}
+				]}})
 		})
 		
 
