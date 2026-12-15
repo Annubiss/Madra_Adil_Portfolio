@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { CylinderGeometry, Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, WebGLRenderer } from "three"
+import { CylinderGeometry, Mesh, MeshLambertMaterial, PerspectiveCamera, Scene, WebGLRenderer, DirectionalLight, HemisphereLight } from "three"
 import { rendererReference } from "three/src/nodes/accessors/RendererReferenceNode.js"
 
 export function ProjectMap() {
@@ -11,9 +11,17 @@ export function ProjectMap() {
 
         const scene = new Scene()
         const geometry = new CylinderGeometry(1, 1, 0.5, 6)
-        const material = new MeshBasicMaterial({color: "#9AA644" })
+        const material = new MeshLambertMaterial({color: "#9AA644", flatShading: true })
         const hexagon = new Mesh(geometry, material)
         scene.add(hexagon)
+
+        const sun = new DirectionalLight("#FFF0D2", 3)
+        sun.position.set(-4, 6, 3)
+        scene.add(sun)
+
+        const sky = new HemisphereLight("EAF6FF", "#C9A27C", 1.5)
+        scene.add(sky)
+
 
         const camera = new PerspectiveCamera(22, canvas.clientWidth / canvas.clientHeight, 0.1, 100)
         camera.position.set(0, 5, 7)
@@ -23,6 +31,7 @@ export function ProjectMap() {
         renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
         renderer.render(scene, camera)
 
+        
         return () => {
             geometry.dispose()
             material.dispose()
