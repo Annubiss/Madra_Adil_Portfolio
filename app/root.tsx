@@ -9,7 +9,9 @@ import {
 import { Header } from "./components/layout/Header"
 
 import type { Route } from "./+types/root";
-import "@fontsource-variable/geist"
+import "@fontsource-variable/grenze-gotisch"
+import "@fontsource/alegreya-sans/400.css"
+import "@fontsource/alegreya-sans/500.css"
 import "@fontsource-variable/geist-mono"
 import "./app.css";
 import {  useState, useLayoutEffect } from "react";

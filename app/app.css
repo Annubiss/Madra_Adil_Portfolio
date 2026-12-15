@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif,
+  --font-sans: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-display: "Grenze Gotisch Variable", "Georgia", "serif";
 
   --animate-blink: blink 1.1s step-end infinite;
 

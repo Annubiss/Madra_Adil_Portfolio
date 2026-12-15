@@ -63,7 +63,7 @@ function HeroSection() {
       />
 
       <div className="relative max-w-5xl mx-auto px-6 sm:px-8 pt-24 pb-20">
-        <p className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/10 font-mono text-sm text-accent">
+        <p className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-sm text-accent">
           <span aria-hidden="true" className="relative flex size-2">
             <span className="absolute inset-0 rounded-full bg-accent opacity-75 animate-ping motion-reduce:animate-none" />
             <span className="relative size-2 rounded-full bg-accent" />
@@ -71,7 +71,7 @@ function HeroSection() {
           {text.heroBadge}
         </p>
 
-        <h1 className="text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.05]">
+        <h1 className="font-display text-5xl sm:text-7xl tracking-tight leading-[1.05]">
           <span className="text-gradient">{text.heroTitle}</span>
           <span className="block text-muted">{text.heroSubtitle}</span>
         </h1>
