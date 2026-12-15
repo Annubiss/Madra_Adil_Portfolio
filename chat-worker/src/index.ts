@@ -1,15 +1,5 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Bind resources to your worker in `wrangler.jsonc`. After adding bindings, a type definition for the
- * `Env` object can be regenerated with `npm run cf-typegen`.
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+import { cvText } from "./cv";
+import  { siteText, projects, skillsGroup }  from "./portfolioContent"
 
 
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
@@ -26,7 +16,11 @@ export default {
 			body: JSON.stringify({ contents: [{ parts: [{text: body.question}]}],
 				 systemInstruction: { parts: [
 					{ text: "Answer in only one sentence and start every answer with: Adil's assistant here."},
-					{ text: body.language === "en" ? "Answer only in English" : "Answer only in Romanian"}
+					{ text: body.language === "en" ? "Answer only in English" : "Answer only in Romanian"},
+					{ text: `Adil's CV: ${cvText}`},
+					{ text: `Adil's site text: ${JSON.stringify(siteText[body.language])}`},
+					{ text: `Adil's projects: ${JSON.stringify(projects)}`},
+					{ text: `Adil's skills: ${JSON.stringify(skillsGroup)}`}
 				]}})
 		})
 		

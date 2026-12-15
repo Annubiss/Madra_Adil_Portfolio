@@ -58,6 +58,13 @@ const en = {
   // meta
   metaHomeTitle: "Madra Adil · Frontend developer",
   metaHomeDescription: "Frontend developer in Bucharest building with React and TypeScript. Projects with live demos and source code.",
+
+  //chat
+  chatOpen: "Open chat",
+  chatTitle: "Ask about Adil",
+  chatClose: "Close chat",
+  chatPlaceholder: "Ask a question",
+  chatSend: "Send"
 }
 
 export type SiteText = typeof en
@@ -122,6 +129,13 @@ const ro: SiteText = {
   // meta
   metaHomeTitle: "Madra Adil · Frontend developer",
   metaHomeDescription: "Frontend developer in Bucuresti, lucrez cu React si TypeScript. Proiecte cu demo live si cod sursa.",
+
+  //chat
+  chatOpen: "Deschide chatul",
+  chatTitle: "Întreabă despre Adil",
+  chatClose: "Inchide chatul",
+  chatPlaceholder: "Pune o intrebare",
+  chatSend: "Trimite",
 }
 
 export const siteText = { en, ro }

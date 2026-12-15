@@ -18,6 +18,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLocation, useOutlet } from "react-router";
 import { flipRects } from "./lib/flip";
 import { Footer } from "./components/layout/Footer";
+import { ChatWidget } from "./components/chat/ChatWidget";
 
 
 const themeScript = `{
@@ -41,7 +42,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Header />
             {children}
             <Footer />
-        
+            <ChatWidget />
         <Scripts />
       </body>
     </html>
