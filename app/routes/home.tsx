@@ -12,6 +12,7 @@ import { ProjectEntry } from "~/components/projects/ProjectEntry";
 import { StackChip } from "~/components/projects/StackChip";
 import { skillsGroup } from "~/content/skillsGroup";
 import { useLanguage, useLocalizedPath, useSiteText } from "~/lib/language";
+import { ProjectMap } from "~/components/map/ProjectMap";
 
 
 
@@ -37,6 +38,7 @@ export default function Home() {
 
   return (
     <main>
+      <ProjectMap />
       <HeroSection />
       {featuredProject && <FeaturedProjectSection project={featuredProject} />}
       <ProjectHistorySection />
