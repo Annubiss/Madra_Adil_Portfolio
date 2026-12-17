@@ -3,6 +3,7 @@ import { CylinderGeometry, Mesh, MeshLambertMaterial, PerspectiveCamera, Scene, 
 import { getTerrainHeight } from "./getTerrainHeight"
 import { getTerrainTypes } from "./getTerrainTypes"
 import { terrainColors } from "./terrainColors"
+import { isLand } from "./isLand"
 
 export function ProjectMap() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -26,11 +27,13 @@ export function ProjectMap() {
 
         
 
-        for(let row = -3; row <= 3; row ++) {
+        for(let row = -6; row <= 6; row ++) {
             const rowOffset = row % 2 !== 0 ? hexagonWidth / 2 : 0
-            for(let column = -3; column <= 3; column ++){
+            for(let column = -8; column <= 8; column ++){
                 const hexagonPosX = column * hexagonWidth + rowOffset
                 const hexagonPosZ = row * rowDistance
+                const land = isLand(hexagonPosX, hexagonPosZ)
+                if(!land) continue
                 const height = getTerrainHeight(hexagonPosX, hexagonPosZ)
                 const terrainType = getTerrainTypes(height)
                 const material = materials[terrainType]
@@ -55,7 +58,7 @@ export function ProjectMap() {
 
 
         const camera = new PerspectiveCamera(22, canvas.clientWidth / canvas.clientHeight, 0.1, 100)
-        camera.position.set(0, 14, 20)
+        camera.position.set(0, 32, 38)
         camera.lookAt(0, 0, 0)
 
         
