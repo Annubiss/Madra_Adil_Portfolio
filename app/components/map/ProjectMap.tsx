@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import { CylinderGeometry, Mesh, MeshLambertMaterial, PerspectiveCamera, Scene, WebGLRenderer, DirectionalLight, HemisphereLight } from "three"
 import { rendererReference } from "three/src/nodes/accessors/RendererReferenceNode.js"
+import { getTerrainHeight } from "./getTerrainHeight"
 
 export function ProjectMap() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -16,8 +17,9 @@ export function ProjectMap() {
         const hexagonWidth = Math.sqrt(3)
         const rowDistance = 1.5
 
-        const min = 0.3
-        const max = 1.5
+        
+
+        
 
         for(let row = -3; row <= 3; row ++) {
             const rowOffset = row % 2 !== 0 ? hexagonWidth / 2 : 0
@@ -25,8 +27,10 @@ export function ProjectMap() {
                 const hexagon = new Mesh(geometry, material)
                 hexagon.position.x = column * hexagonWidth + rowOffset
                 hexagon.position.z = row * rowDistance
+
                 
-                const height = min + Math.random() * (max - min)
+                
+                const height = getTerrainHeight(hexagon.position.x, hexagon.position.z)
                 hexagon.scale.y = height
                 scene.add(hexagon)
             }
