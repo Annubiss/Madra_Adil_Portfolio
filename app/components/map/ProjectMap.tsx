@@ -10,10 +10,23 @@ export function ProjectMap() {
         if(!canvas) return
 
         const scene = new Scene()
-        const geometry = new CylinderGeometry(1, 1, 0.5, 6)
+        const geometry = new CylinderGeometry(0.97, 0.97, 0.5, 6)
         const material = new MeshLambertMaterial({color: "#9AA644", flatShading: true })
-        const hexagon = new Mesh(geometry, material)
-        scene.add(hexagon)
+        const hexagonWidth = Math.sqrt(3)
+        const rowDistance = 1.5
+
+        for(let row = -3; row <= 3; row ++) {
+            const rowOffset = row % 2 !== 0 ? hexagonWidth / 2 : 0
+            for(let column = -3; column <= 3; column ++){
+                const hexagon = new Mesh(geometry, material)
+                hexagon.position.x = column * hexagonWidth + rowOffset
+                hexagon.position.z = row * rowDistance
+                scene.add(hexagon)
+            }
+        }
+        // const hexagon = new Mesh(geometry, material)
+        // hexagon.position.x = 2
+        // scene.add(hexagon)
 
         const sun = new DirectionalLight("#FFF0D2", 3)
         sun.position.set(-4, 6, 3)
@@ -24,12 +37,16 @@ export function ProjectMap() {
 
 
         const camera = new PerspectiveCamera(22, canvas.clientWidth / canvas.clientHeight, 0.1, 100)
-        camera.position.set(0, 5, 7)
+        camera.position.set(0, 10, 14)
         camera.lookAt(0, 0, 0)
+
+        
 
         const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true})
         renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
         renderer.render(scene, camera)
+
+       
 
         
         return () => {
