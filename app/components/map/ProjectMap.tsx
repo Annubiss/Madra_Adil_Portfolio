@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react"
 import { CylinderGeometry, Mesh, MeshLambertMaterial, PerspectiveCamera, Scene, WebGLRenderer, DirectionalLight, HemisphereLight } from "three"
-import { rendererReference } from "three/src/nodes/accessors/RendererReferenceNode.js"
 import { getTerrainHeight } from "./getTerrainHeight"
+import { getTerrainTypes } from "./getTerrainTypes"
+import { terrainColors } from "./terrainColors"
 
 export function ProjectMap() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -11,39 +12,45 @@ export function ProjectMap() {
         if(!canvas) return
 
         const scene = new Scene()
-        const geometry = new CylinderGeometry(0.97, 0.97, 0.5, 6)
+        const geometry = new CylinderGeometry(0.97, 0.97, 1, 6)
         geometry.translate(0, 0.5, 0)
-        const material = new MeshLambertMaterial({color: "#9AA644", flatShading: true })
+        
         const hexagonWidth = Math.sqrt(3)
         const rowDistance = 1.5
 
-        
+        const materials = {
+            sand: new MeshLambertMaterial({color: terrainColors.sand, flatShading: true}),
+            grass: new MeshLambertMaterial({color: terrainColors.grass, flatShading: true}),
+            wheat: new MeshLambertMaterial({color: terrainColors.wheat, flatShading: true}),
+        }
 
         
 
         for(let row = -3; row <= 3; row ++) {
             const rowOffset = row % 2 !== 0 ? hexagonWidth / 2 : 0
             for(let column = -3; column <= 3; column ++){
-                const hexagon = new Mesh(geometry, material)
-                hexagon.position.x = column * hexagonWidth + rowOffset
-                hexagon.position.z = row * rowDistance
+                const hexagonPosX = column * hexagonWidth + rowOffset
+                const hexagonPosZ = row * rowDistance
+                const height = getTerrainHeight(hexagonPosX, hexagonPosZ)
+                const terrainType = getTerrainTypes(height)
+                const material = materials[terrainType]
 
-                
-                
-                const height = getTerrainHeight(hexagon.position.x, hexagon.position.z)
+                const hexagon = new Mesh(geometry, material)
+                hexagon.position.x = hexagonPosX
+                hexagon.position.z = hexagonPosZ
+  
                 hexagon.scale.y = height
                 scene.add(hexagon)
+
             }
         }
-        // const hexagon = new Mesh(geometry, material)
-        // hexagon.position.x = 2
-        // scene.add(hexagon)
+        
 
         const sun = new DirectionalLight("#FFF0D2", 3)
         sun.position.set(-4, 6, 3)
         scene.add(sun)
 
-        const sky = new HemisphereLight("EAF6FF", "#C9A27C", 1.5)
+        const sky = new HemisphereLight("#EAF6FF", "#C9A27C", 1.5)
         scene.add(sky)
 
 
@@ -62,7 +69,7 @@ export function ProjectMap() {
         
         return () => {
             geometry.dispose()
-            material.dispose()
+            Object.values(materials).forEach((material) => material.dispose())
             renderer.dispose()
         }
     },[])
