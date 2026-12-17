@@ -45,6 +45,8 @@ export function ProjectMap() {
                 hexagon.position.z = hexagonPosZ
   
                 hexagon.scale.y = height
+                hexagon.castShadow = true
+                hexagon.receiveShadow = true
                 scene.add(hexagon)
 
             }
@@ -52,7 +54,13 @@ export function ProjectMap() {
         
 
         const sun = new DirectionalLight("#FFF0D2", 3)
-        sun.position.set(-4, 6, 3)
+        sun.position.set(-20, 20, -10)
+        sun.castShadow = true
+        sun.shadow.camera.left = -15
+        sun.shadow.camera.right = 15
+        sun.shadow.camera.top = 15
+        sun.shadow.camera.bottom = -15
+        sun.shadow.mapSize.set(2048, 2048)
         scene.add(sun)
 
         const sky = new HemisphereLight("#EAF6FF", "#C9A27C", 1.5)
@@ -67,6 +75,7 @@ export function ProjectMap() {
 
         const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true})
         renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
+        renderer.shadowMap.enabled = true
         renderer.render(scene, camera)
 
        
