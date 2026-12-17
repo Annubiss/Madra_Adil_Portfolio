@@ -11,9 +11,13 @@ export function ProjectMap() {
 
         const scene = new Scene()
         const geometry = new CylinderGeometry(0.97, 0.97, 0.5, 6)
+        geometry.translate(0, 0.5, 0)
         const material = new MeshLambertMaterial({color: "#9AA644", flatShading: true })
         const hexagonWidth = Math.sqrt(3)
         const rowDistance = 1.5
+
+        const min = 0.3
+        const max = 1.5
 
         for(let row = -3; row <= 3; row ++) {
             const rowOffset = row % 2 !== 0 ? hexagonWidth / 2 : 0
@@ -21,6 +25,9 @@ export function ProjectMap() {
                 const hexagon = new Mesh(geometry, material)
                 hexagon.position.x = column * hexagonWidth + rowOffset
                 hexagon.position.z = row * rowDistance
+                
+                const height = min + Math.random() * (max - min)
+                hexagon.scale.y = height
                 scene.add(hexagon)
             }
         }
@@ -37,7 +44,7 @@ export function ProjectMap() {
 
 
         const camera = new PerspectiveCamera(22, canvas.clientWidth / canvas.clientHeight, 0.1, 100)
-        camera.position.set(0, 10, 14)
+        camera.position.set(0, 14, 20)
         camera.lookAt(0, 0, 0)
 
         
