@@ -23,6 +23,8 @@ export function ProjectMap() {
             sand: new MeshLambertMaterial({color: terrainColors.sand, flatShading: true}),
             grass: new MeshLambertMaterial({color: terrainColors.grass, flatShading: true}),
             wheat: new MeshLambertMaterial({color: terrainColors.wheat, flatShading: true}),
+            rock: new MeshLambertMaterial({color: terrainColors.rock, flatShading: true}),
+            snow: new MeshLambertMaterial({color: terrainColors.snow, flatShading: true}),
         }
 
         
